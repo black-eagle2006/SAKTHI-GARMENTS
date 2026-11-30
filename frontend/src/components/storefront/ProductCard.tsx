@@ -68,7 +68,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <img
             src={frontSrc}
             alt={product.name}
-            onError={() => setImgError(true)}
+            onError={() => {
+              if (!imgError) setImgError(true);
+            }}
             className="w-full h-full object-cover object-center absolute inset-0 transition-all duration-300 ease-out group-hover:scale-105 group-hover:opacity-0"
             loading="lazy"
           />
@@ -77,7 +79,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <img
             src={backSrc}
             alt={`${product.name} back view`}
-            onError={() => setBackImgError(true)}
+            onError={() => {
+              if (!backImgError) setBackImgError(true);
+            }}
             className="w-full h-full object-cover object-center absolute inset-0 opacity-0 transition-all duration-300 ease-out group-hover:scale-105 group-hover:opacity-100"
             loading="lazy"
           />

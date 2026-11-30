@@ -155,7 +155,10 @@ export const ProductDetailPage: React.FC = () => {
                 alt={product.name}
                 className="w-full h-full object-contain transition-all duration-300"
                 onError={(e: any) => {
-                  e.currentTarget.src = getAssetUrl('products/the-heavy-polo.jpg');
+                  if (!e.currentTarget.dataset.fallbackTried) {
+                    e.currentTarget.dataset.fallbackTried = 'true';
+                    e.currentTarget.src = getAssetUrl('products/the-heavy-polo.jpg');
+                  }
                 }}
               />
 
@@ -369,7 +372,10 @@ export const ProductDetailPage: React.FC = () => {
                       alt={rp.name}
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform"
                       onError={(e: any) => {
-                        e.currentTarget.src = getAssetUrl('products/the-heavy-polo.jpg');
+                        if (!e.currentTarget.dataset.fallbackTried) {
+                          e.currentTarget.dataset.fallbackTried = 'true';
+                          e.currentTarget.src = getAssetUrl('products/the-heavy-polo.jpg');
+                        }
                       }}
                     />
                   </div>

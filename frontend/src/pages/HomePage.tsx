@@ -138,7 +138,10 @@ export const HomePage: React.FC = () => {
                   alt="Sakthi Garments Polo"
                   className="w-full h-full object-contain"
                   onError={(e: any) => {
-                    e.currentTarget.src = getAssetUrl('products/the-heavy-polo.jpg');
+                    if (!e.currentTarget.dataset.fallbackTried) {
+                      e.currentTarget.dataset.fallbackTried = 'true';
+                      e.currentTarget.src = getAssetUrl('products/the-heavy-polo.jpg');
+                    }
                   }}
                 />
                 <div className="absolute bottom-3 inset-x-0 flex justify-center pointer-events-none">
@@ -242,7 +245,10 @@ export const HomePage: React.FC = () => {
                   alt={p.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   onError={(e: any) => {
-                    e.currentTarget.src = getAssetUrl('products/the-heavy-polo.jpg');
+                    if (!e.currentTarget.dataset.fallbackTried) {
+                      e.currentTarget.dataset.fallbackTried = 'true';
+                      e.currentTarget.src = getAssetUrl('products/the-heavy-polo.jpg');
+                    }
                   }}
                 />
               </div>
