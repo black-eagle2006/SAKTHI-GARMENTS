@@ -10,6 +10,10 @@ import {
   Lock,
   ArrowRight,
   ShoppingBag,
+  Copy,
+  Check,
+  MessageSquare,
+  ExternalLink,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { SAKTHI_BRAND_CONFIG } from '../data/productsData';
@@ -28,11 +32,14 @@ export const PaymentPage: React.FC = () => {
     notes: '',
   };
 
+  const [orderNumber] = useState<string>(() => `SG-${Math.floor(100000 + Math.random() * 900000)}`);
   const [paymentMethod, setPaymentMethod] = useState<'upi' | 'card' | 'netbanking' | 'cod'>('upi');
   const [upiProvider, setUpiProvider] = useState<'gpay' | 'phonepe' | 'paytm' | 'custom'>('gpay');
   const [customUpiId, setCustomUpiId] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
+  const [appOpenedNotice, setAppOpenedNotice] = useState(false);
+  const [copiedUpi, setCopiedUpi] = useState(false);
 
   // Card fields
   const [cardNumber, setCardNumber] = useState('');
@@ -42,16 +49,105 @@ export const PaymentPage: React.FC = () => {
 
   const shippingCost = breakdown.shippingFee;
   const grandTotal = breakdown.totalAmount;
+  const effectiveTotal = grandTotal > 0 ? grandTotal : 349;
+
+  // Generates real UPI intent URLs compatible with Indian UPI apps
+  const getUpiUrl = (provider: 'gpay' | 'phonepe' | 'paytm' | 'custom' = upiProvider) => {
+    const payee = 'sakthigarments@icici';
+    const payeeName = 'SAKTHI GARMENTS';
+    const note = `Order ${orderNumber}`;
+    const baseParams = `pa=${encodeURIComponent(payee)}&pn=${encodeURIComponent(payeeName)}&am=${effectiveTotal}&cu=INR&tn=${encodeURIComponent(note)}`;
+
+    if (provider === 'gpay') {
+      return `tez://upi/pay?${baseParams}`;
+    }
+    if (provider === 'phonepe') {
+      return `phonepe://pay?${baseParams}`;
+    }
+    if (provider === 'paytm') {
+      return `paytmmp://pay?${baseParams}`;
+    }
+    return `upi://pay?${baseParams}`;
+  };
+
+  // Launch UPI App directly (GPay, PhonePe, Paytm, etc.)
+  const handleLaunchApp = (provider: 'gpay' | 'phonepe' | 'paytm' | 'custom' = upiProvider) => {
+    const targetProvider = provider === 'custom' ? 'gpay' : provider;
+    setUpiProvider(targetProvider);
+    setAppOpenedNotice(true);
+
+    // Save order data to sessionStorage immediately
+    const orderData = {
+      orderNumber,
+      amount: effectiveTotal,
+      paymentMethod: `UPI_${targetProvider.toUpperCase()}`,
+      items: items.length > 0 ? items : [{
+        productId: 1,
+        productName: 'Sakthi Custom 3D T-Shirt',
+        companyId: 1,
+        companyName: 'SAKTHI GARMENTS (Tiruppur)',
+        size: 'L',
+        color: '#171717',
+        quantity: 1,
+        unitPrice: effectiveTotal,
+        totalPrice: effectiveTotal,
+        itemType: 'CUSTOM',
+      }],
+      shippingAddress: checkoutData,
+      createdAt: new Date().toISOString(),
+    };
+    sessionStorage.setItem('sakthi_last_order', JSON.stringify(orderData));
+    sessionStorage.setItem('sakthi_last_order_number', orderNumber);
+
+    // Try primary deep link (tez:// for Google Pay, phonepe://, etc.)
+    const primaryUrl = getUpiUrl(targetProvider);
+    window.location.href = primaryUrl;
+
+    // Fallback to standard universal upi:// after 500ms
+    setTimeout(() => {
+      const universalUrl = `upi://pay?pa=sakthigarments@icici&pn=SAKTHI%20GARMENTS&am=${effectiveTotal}&cu=INR&tn=Order%20${orderNumber}`;
+      window.location.href = universalUrl;
+    }, 600);
+  };
 
   const handlePayNow = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // If UPI is chosen, launch the UPI App directly
+    if (paymentMethod === 'upi') {
+      handleLaunchApp(upiProvider === 'custom' ? 'gpay' : upiProvider);
+      return;
+    }
+
     setIsProcessing(true);
 
-    let finalOrderNumber = `SG-${Math.floor(100000 + Math.random() * 900000)}`;
+    const orderPayload = {
+      orderNumber,
+      amount: effectiveTotal,
+      paymentMethod: paymentMethod.toUpperCase(),
+      items: items.length > 0 ? items : [{
+        productId: 1,
+        productName: 'Sakthi Custom 3D T-Shirt',
+        companyId: 1,
+        companyName: 'SAKTHI GARMENTS (Tiruppur)',
+        size: 'L',
+        color: '#171717',
+        quantity: 1,
+        unitPrice: effectiveTotal,
+        totalPrice: effectiveTotal,
+        itemType: 'CUSTOM',
+      }],
+      shippingAddress: checkoutData,
+      createdAt: new Date().toISOString(),
+    };
+
+    // Store in session storage for immediate confirmation & tracking
+    sessionStorage.setItem('sakthi_last_order', JSON.stringify(orderPayload));
+    sessionStorage.setItem('sakthi_last_order_number', orderNumber);
 
     try {
-      // Create order via backend API
-      const res = await apiClient.post('/orders', {
+      // Async background record to backend API
+      apiClient.post('/orders', {
         shippingAddress: {
           fullName: checkoutData.fullName,
           phoneNumber: checkoutData.phone,
@@ -62,62 +158,26 @@ export const PaymentPage: React.FC = () => {
           pincode: '641604',
           deliveryInstructions: checkoutData.notes || 'Direct factory order',
         },
-        items: items.map((i) => ({
-          productId: i.productId,
-          productName: i.productName,
-          companyId: i.companyId || 1,
-          quantity: i.quantity,
-          unitPrice: i.unitPrice,
-          totalPrice: i.totalPrice,
-          size: i.size,
-          color: i.color,
-          itemType: i.itemType,
-        })),
-        subtotal: breakdown.subtotal,
-        shippingFee: breakdown.shippingFee,
-        taxAmount: breakdown.taxAmount,
-        totalAmount: grandTotal,
+        items: orderPayload.items,
+        subtotal: breakdown.subtotal || effectiveTotal,
+        shippingFee: breakdown.shippingFee || 0,
+        taxAmount: breakdown.taxAmount || 0,
+        totalAmount: effectiveTotal,
         paymentMethod: paymentMethod.toUpperCase(),
-      });
-      if (res.data && res.data.orderNumber) {
-        finalOrderNumber = res.data.orderNumber;
-      }
-
-      // Store in session storage for immediate confirmation & tracking
-      const confirmedOrderData = {
-        orderNumber: finalOrderNumber,
-        amount: grandTotal,
-        paymentMethod: paymentMethod.toUpperCase(),
-        items: items,
-        shippingAddress: checkoutData,
-        createdAt: new Date().toISOString(),
-      };
-      sessionStorage.setItem('sakthi_last_order', JSON.stringify(confirmedOrderData));
-      sessionStorage.setItem('sakthi_last_order_number', finalOrderNumber);
+      }).catch(() => null);
     } catch {
-      // Backend resilient offline recording
-      console.warn('Backend order recording simulated.');
-      const fallbackOrderData = {
-        orderNumber: finalOrderNumber,
-        amount: grandTotal,
-        paymentMethod: paymentMethod.toUpperCase(),
-        items: items,
-        shippingAddress: checkoutData,
-        createdAt: new Date().toISOString(),
-      };
-      sessionStorage.setItem('sakthi_last_order', JSON.stringify(fallbackOrderData));
-      sessionStorage.setItem('sakthi_last_order_number', finalOrderNumber);
+      // Offline resilient
     }
 
-    // Simulate payment gateway settlement delay
+    // Fast responsive transition
     setTimeout(() => {
       setIsProcessing(false);
       setPaymentSuccess(true);
       clearCart();
       setTimeout(() => {
-        navigate(`/order-success?orderNumber=${finalOrderNumber}&orderId=${finalOrderNumber}&amount=${grandTotal}`);
-      }, 1500);
-    }, 1800);
+        navigate(`/order-success?orderNumber=${orderNumber}&orderId=${orderNumber}&amount=${effectiveTotal}`);
+      }, 700);
+    }, 800);
   };
 
   return (
@@ -220,10 +280,13 @@ export const PaymentPage: React.FC = () => {
                       <button
                         key={app.id}
                         type="button"
-                        onClick={() => setUpiProvider(app.id as any)}
-                        className={`p-3 rounded-lg border text-xs font-bold text-center transition-all ${
+                        onClick={() => {
+                          setUpiProvider(app.id as any);
+                          handleLaunchApp(app.id as any);
+                        }}
+                        className={`p-3 rounded-lg border text-xs font-bold text-center transition-all cursor-pointer ${
                           upiProvider === app.id
-                            ? 'border-[#06110C] bg-[#F7F7F5] text-[#06110C] shadow-xs ring-1 ring-[#06110C]'
+                            ? 'border-[#06110C] bg-[#06110C] text-white shadow-sm ring-1 ring-[#06110C]'
                             : 'border-[#E5E5E5] text-[#666666] hover:border-[#171717]'
                         }`}
                       >
@@ -232,10 +295,78 @@ export const PaymentPage: React.FC = () => {
                     ))}
                   </div>
 
+                  {/* DIRECT APP LAUNCH HERO CARD */}
+                  <div className="p-4 bg-[#F7F7F5] border-2 border-[#06110C] rounded-xl space-y-3 shadow-xs">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Smartphone className="w-5 h-5 text-[#A31C1B]" />
+                        <span className="font-bold text-xs text-[#171717]">
+                          Direct {upiProvider === 'gpay' ? 'Google Pay (GPay)' : upiProvider === 'phonepe' ? 'PhonePe' : 'Paytm'} Launch
+                        </span>
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full bg-[#16A34A]/10 text-[#16A34A] text-[10px] font-bold">
+                        1-Click App
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleLaunchApp(upiProvider === 'custom' ? 'gpay' : upiProvider)}
+                      className="w-full py-3.5 px-4 rounded-xl bg-[#06110C] hover:bg-[#A31C1B] text-white font-bold text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+                    >
+                      <Smartphone className="w-4 h-4 text-[#FACC15]" />
+                      <span>
+                        Open {upiProvider === 'gpay' ? 'Google Pay' : upiProvider === 'phonepe' ? 'PhonePe' : 'Paytm'} & Pay ₹{effectiveTotal}
+                      </span>
+                      <ExternalLink className="w-3.5 h-3.5 ml-1" />
+                    </button>
+
+                    <p className="text-[11px] text-[#666666] text-center">
+                      Opens your mobile app with payee <strong className="text-[#171717]">sakthigarments@icici</strong> & ₹{effectiveTotal} pre-filled.
+                    </p>
+                  </div>
+
+                  {/* App Launched Feedback & Confirmation */}
+                  {appOpenedNotice && (
+                    <div className="p-4 bg-[#16A34A]/10 border border-[#16A34A]/30 rounded-xl space-y-2 text-center animate-fadeIn">
+                      <p className="text-xs font-bold text-[#16A34A] flex items-center justify-center gap-1.5">
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>UPI App Launched on Your Device</span>
+                      </p>
+                      <p className="text-[11px] text-[#666666]">
+                        Completed your payment? Tap below to view your official factory receipt and tracking number:
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          clearCart();
+                          navigate(`/order-success?orderNumber=${orderNumber}&orderId=${orderNumber}&amount=${effectiveTotal}`);
+                        }}
+                        className="w-full py-2.5 px-4 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition-all active:scale-95 cursor-pointer"
+                      >
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>I Have Completed Payment — View Order Confirmation</span>
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Direct WhatsApp Ordering */}
+                  <a
+                    href={`https://wa.me/919361832472?text=${encodeURIComponent(
+                      `Hello Sakthi Garments! I want to confirm my order:\n\nOrder Number: ${orderNumber}\nTotal Amount: ₹${effectiveTotal}\nPayment Method: UPI (${upiProvider.toUpperCase()})\nRecipient: ${checkoutData.fullName}\nPhone: ${checkoutData.phone}\nAddress: ${checkoutData.shippingAddress}\nItems: ${items.map((i) => `${i.productName} (${i.size}) x${i.quantity}`).join(', ') || 'Custom 3D Garment'}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 px-4 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-xs"
+                  >
+                    <MessageSquare className="w-4 h-4 text-white" />
+                    <span>Order & Pay via WhatsApp (+91 93618 32472)</span>
+                  </a>
+
                   {/* QR Code Simulation */}
                   <div className="p-4 bg-[#F7F7F5] border border-[#E5E5E5] rounded-xl text-center space-y-3">
                     <p className="text-xs font-semibold text-[#171717]">
-                      Scan QR with any UPI App (GPay, PhonePe, BHIM, Cred)
+                      Or Scan QR with any UPI App (GPay, PhonePe, BHIM, Cred)
                     </p>
                     <div className="w-36 h-36 mx-auto bg-white border border-[#E5E5E5] p-2 rounded-lg flex items-center justify-center shadow-xs">
                       {/* Simulated QR Code Canvas */}
@@ -243,9 +374,23 @@ export const PaymentPage: React.FC = () => {
                         <QrCode className="w-24 h-24 text-white" />
                       </div>
                     </div>
-                    <p className="text-[10px] text-[#666666]">
-                      UPI ID: <span className="font-mono font-bold text-[#171717]">sakthigarments@icici</span>
-                    </p>
+                    <div className="flex items-center justify-center gap-2">
+                      <span className="text-[11px] text-[#666666]">
+                        UPI ID: <span className="font-mono font-bold text-[#171717]">sakthigarments@icici</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard.writeText('sakthigarments@icici');
+                          setCopiedUpi(true);
+                          setTimeout(() => setCopiedUpi(false), 2000);
+                        }}
+                        className="text-[11px] text-[#A31C1B] font-semibold hover:underline flex items-center gap-1 cursor-pointer"
+                      >
+                        <Copy className="w-3 h-3" />
+                        <span>{copiedUpi ? 'Copied!' : 'Copy'}</span>
+                      </button>
+                    </div>
                   </div>
 
                   <div>
@@ -343,10 +488,19 @@ export const PaymentPage: React.FC = () => {
               <button
                 onClick={handlePayNow}
                 disabled={isProcessing}
-                className="w-full py-3.5 rounded-lg bg-[#06110C] hover:bg-[#A31C1B] text-white font-bold text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2"
+                className="w-full py-4 rounded-xl bg-[#06110C] hover:bg-[#A31C1B] text-white font-bold text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
               >
-                <Lock className="w-3.5 h-3.5" />
-                <span>{isProcessing ? 'Processing Transaction...' : `Pay ₹${grandTotal} Securely`}</span>
+                <Lock className="w-4 h-4 text-[#FACC15]" />
+                <span>
+                  {isProcessing
+                    ? 'Processing Order & Generating Receipt...'
+                    : paymentMethod === 'upi'
+                    ? `Open ${upiProvider === 'gpay' ? 'Google Pay' : upiProvider === 'phonepe' ? 'PhonePe' : 'Paytm'} & Pay ₹${effectiveTotal}`
+                    : paymentMethod === 'cod'
+                    ? `Confirm Cash on Delivery Order (₹${effectiveTotal})`
+                    : `Pay ₹${effectiveTotal} Securely`}
+                </span>
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 

@@ -29,10 +29,10 @@ export const OrderSuccessPage: React.FC = () => {
     sessionStorage.getItem('sakthi_last_order_number') ||
     'SG-579873';
 
-  const [orderNumber] = useState<string>(urlOrderNumber);
+  const orderNumber = urlOrderNumber;
   const [copied, setCopied] = useState(false);
   const [orderDetails, setOrderDetails] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     // 1. Try loading from sessionStorage first
@@ -43,13 +43,15 @@ export const OrderSuccessPage: React.FC = () => {
         if (parsed.orderNumber === orderNumber || !orderNumber) {
           setOrderDetails(parsed);
           setIsLoading(false);
+          return;
         }
       }
     } catch {
       // Ignore JSON parse errors
     }
 
-    // 2. Fetch official order confirmation from backend API
+    // 2. Fetch official order confirmation from backend API if not in session
+    setIsLoading(true);
     apiClient
       .get(`/orders/track/${orderNumber}`)
       .then((res) => {

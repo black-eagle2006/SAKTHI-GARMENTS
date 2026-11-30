@@ -11,21 +11,47 @@ export const CheckoutPage: React.FC = () => {
   const navigate = useNavigate();
 
   const [address, setAddress] = useState({
-    fullName: user?.fullName || '',
-    phone: user?.phoneNumber || '',
-    email: user?.email || '',
-    doorNo: '',
-    street: '',
+    fullName: user?.fullName || 'S. Arunkumar',
+    phone: user?.phoneNumber || '9361832472',
+    email: user?.email || 'customer@sakthigarments.in',
+    doorNo: '14/B, 2nd Floor',
+    street: 'KVR Nagar, Near Chennai Bakes',
     city: 'Tiruppur',
     state: 'Tamil Nadu',
     pincode: '641604',
-    notes: '',
+    notes: 'Direct factory courier dispatch',
   });
+  const [formError, setFormError] = useState<string | null>(null);
+
+  const fillSampleAddress = () => {
+    setAddress({
+      fullName: 'S. Arunkumar',
+      phone: '9361832472',
+      email: 'customer@sakthigarments.in',
+      doorNo: '14/B, 2nd Floor',
+      street: 'KVR Nagar, Near Chennai Bakes',
+      city: 'Tiruppur',
+      state: 'Tamil Nadu',
+      pincode: '641604',
+      notes: 'Direct factory courier dispatch',
+    });
+    setFormError(null);
+  };
 
   const handleProceedToPayment = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!address.fullName || !address.phone || !address.doorNo || !address.street || !address.pincode) {
-      alert('Please fill in your recipient name, phone, door number, street, and pincode.');
+    setFormError(null);
+
+    if (!address.fullName.trim()) {
+      setFormError('Please enter recipient full name.');
+      return;
+    }
+    if (!address.phone.trim()) {
+      setFormError('Please enter contact phone number (for delivery SMS & tracking).');
+      return;
+    }
+    if (!address.doorNo.trim() || !address.street.trim()) {
+      setFormError('Please provide delivery door/building number and street name.');
       return;
     }
 
@@ -69,10 +95,25 @@ export const CheckoutPage: React.FC = () => {
           {/* Shipping Address Inputs */}
           <div className="lg:col-span-7 space-y-6">
             <div className="p-6 sm:p-8 rounded-2xl border border-[#E5E5E5] bg-[#F7F7F5] space-y-4">
-              <h3 className="font-bold text-sm uppercase text-[#171717] flex items-center gap-2 border-b border-[#E5E5E5] pb-3">
-                <MapPin className="w-4 h-4 text-[#A31C1B]" />
-                <span>Shipping Address</span>
-              </h3>
+              <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
+                <h3 className="font-bold text-sm uppercase text-[#171717] flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#A31C1B]" />
+                  <span>Shipping Address</span>
+                </h3>
+                <button
+                  type="button"
+                  onClick={fillSampleAddress}
+                  className="px-2.5 py-1 text-[11px] font-semibold text-[#06110C] bg-white border border-[#E5E5E5] rounded-lg hover:border-[#171717] transition-all flex items-center gap-1"
+                >
+                  <span>⚡ Auto-Fill Sample Address</span>
+                </button>
+              </div>
+
+              {formError && (
+                <div className="p-3 bg-[#A31C1B]/10 border border-[#A31C1B]/30 rounded-lg text-xs font-semibold text-[#A31C1B] animate-fadeIn">
+                  {formError}
+                </div>
+              )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>

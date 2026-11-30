@@ -7,6 +7,7 @@ export const apiClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+  timeout: 6000, // 6 second timeout to prevent indefinite network hanging
   withCredentials: true, // Support HttpOnly cookie authentication
 });
 
