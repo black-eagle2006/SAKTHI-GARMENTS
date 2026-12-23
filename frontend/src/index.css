@@ -18,18 +18,31 @@
   }
 
   html {
+    width: 100%;
     max-width: 100%;
+    min-height: 100%;
     overflow-x: hidden;
     cursor: auto;
   }
 
   body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
     background-color: #FFFFFF;
     color: #171717;
     font-family: 'Poppins', 'Plus Jakarta Sans', sans-serif;
     max-width: 100%;
     overflow-x: hidden;
     cursor: auto;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -91,17 +104,24 @@
 
 /* Viewport Orientation Rules:
  * - Phone / Mobile: Portrait layout (vertical stacking, touch-friendly full width)
- * - Laptop / Desktop: Landscape layout (widescreen multi-column split workspace)
+ * - Laptop / Desktop: Full-screen Landscape layout (widescreen multi-column fill)
  */
 @media (orientation: portrait) and (max-width: 1023px) {
   .orientation-shell {
+    width: 100%;
     min-height: 100dvh;
   }
 }
 
 @media (min-width: 768px) and (orientation: landscape), (min-width: 1024px) {
   .orientation-shell {
+    width: 100%;
     min-height: 100vh;
+  }
+
+  .landscape-fill {
+    width: 100% !important;
+    max-width: 100% !important;
   }
 }
 

@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="w-full bg-[#FFFFFF] border-t border-[#E5E5E5] font-poppins text-[#666666]">
       {/* 4 Multi-Tier Columns */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Column 1: CUSTOMISE PRODUCTS */}
           <div>
@@ -170,7 +170,7 @@ export const Footer: React.FC = () => {
 
       {/* Footer Bottom Bar */}
       <div className="border-t border-[#E5E5E5] bg-[#F7F7F5] py-4 text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+        <div className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14 flex flex-col laptop:flex-row items-center justify-between gap-3 text-center laptop:text-left">
           <div>
             <p className="text-[#171717] font-medium">
               SAKTHI GARMENTS • <span className="text-[#A31C1B] font-semibold">{SAKTHI_BRAND_CONFIG.tagline}</span>

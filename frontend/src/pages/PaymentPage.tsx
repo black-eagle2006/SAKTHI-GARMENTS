@@ -182,7 +182,7 @@ export const PaymentPage: React.FC = () => {
 
   return (
     <div className="w-full min-h-screen bg-white font-poppins text-[#171717] pt-8 sm:pt-10 pb-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14">
         {/* Title */}
         <div className="border-b border-[#E5E5E5] pb-4 mb-8">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#F7F7F5] border border-[#E5E5E5] rounded-full text-xs font-semibold text-[#171717] mb-2 shadow-xs">

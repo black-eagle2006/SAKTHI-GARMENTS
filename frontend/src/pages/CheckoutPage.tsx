@@ -77,7 +77,7 @@ export const CheckoutPage: React.FC = () => {
 
   return (
     <div className="pt-8 sm:pt-10 laptop:pt-12 pb-20 min-h-screen bg-white font-poppins text-[#171717]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14">
         <div className="border-b border-[#E5E5E5] pb-4 mb-8">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#F7F7F5] border border-[#E5E5E5] rounded-full text-xs font-semibold text-[#171717] mb-2 shadow-xs">
             <Lock className="w-3.5 h-3.5 text-[#16A34A]" />

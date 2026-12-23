@@ -122,7 +122,7 @@ export const ProductDetailPage: React.FC = () => {
     <div className="w-full bg-white font-poppins text-[#212529]">
       <NoticeBar />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14 py-8">
         {/* Breadcrumb Nav */}
         <div className="flex items-center justify-between gap-2 text-xs text-[#666666] mb-6 flex-wrap">
           <div className="flex items-center gap-2 flex-wrap">

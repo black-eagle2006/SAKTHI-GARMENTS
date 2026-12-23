@@ -61,9 +61,9 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="w-full min-h-screen bg-white font-poppins text-[#171717]">
-      {/* 1. HERO SECTION — Landscape side-by-side on Laptop, Portrait vertical stack on Phone */}
-      <section className="relative pt-6 sm:pt-10 laptop:pt-12 pb-12 laptop:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
-        <div className="grid grid-cols-1 laptop:grid-cols-12 gap-8 lg:gap-12 items-center">
+      {/* 1. HERO SECTION — Full-bleed Landscape on Laptop, Portrait vertical stack on Phone */}
+      <section className="relative pt-6 sm:pt-8 laptop:pt-10 pb-12 laptop:pb-16 px-4 sm:px-6 laptop:px-10 xl:px-14 w-full laptop:min-h-[calc(100vh-136px)] laptop:flex laptop:items-center overflow-hidden">
+        <div className="w-full grid grid-cols-1 laptop:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Hero Column */}
           <div className="laptop:col-span-7 space-y-5 sm:space-y-6 text-center laptop:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F7F7F5] border border-[#E5E5E5] text-[#171717] text-[11px] sm:text-xs font-semibold shadow-xs">
@@ -132,7 +132,7 @@ export const HomePage: React.FC = () => {
               </div>
 
               {/* Garment Image Showcase */}
-              <div className="relative aspect-square rounded-2xl bg-white border border-[#E5E5E5] overflow-hidden flex items-center justify-center p-4 shadow-inner">
+              <div className="relative aspect-square laptop:max-h-[340px] xl:max-h-[420px] w-full mx-auto rounded-2xl bg-white border border-[#E5E5E5] overflow-hidden flex items-center justify-center p-4 shadow-inner">
                 <img
                   src={getAssetUrl('products/the-heavy-polo.jpg')}
                   alt="Sakthi Garments Polo"
@@ -185,8 +185,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 2. VALUE PILLARS SECTION */}
-      <section className="bg-[#F7F7F5] border-t border-b border-[#E5E5E5] py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-[#F7F7F5] border-t border-b border-[#E5E5E5] py-14 sm:py-16 px-4 sm:px-6 laptop:px-10 xl:px-14">
+        <div className="w-full">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-bold text-[#A31C1B] uppercase tracking-wider block mb-1">
               Why Sakthi Garments
@@ -214,7 +214,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 3. FEATURED APPAREL COLLECTIONS */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section className="py-14 sm:py-16 px-4 sm:px-6 laptop:px-10 xl:px-14 w-full">
         <div className="flex items-center justify-between pb-4 mb-8 border-b border-[#E5E5E5]">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-[#171717] uppercase">
@@ -285,8 +285,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 4. TIRUPPUR MANUFACTURING DESK CALLOUT */}
-      <section className="bg-[#06110C] text-white py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto flex flex-col laptop:flex-row items-center justify-between gap-6 sm:gap-8 text-center laptop:text-left">
+      <section className="bg-[#06110C] text-white py-12 sm:py-14 px-4 sm:px-6 laptop:px-10 xl:px-14">
+        <div className="w-full flex flex-col laptop:flex-row items-center justify-between gap-6 sm:gap-8 text-center laptop:text-left">
           <div className="space-y-2">
             <span className="text-xs font-bold text-[#A31C1B] uppercase tracking-wider">
               Need Bulk Factory Production?

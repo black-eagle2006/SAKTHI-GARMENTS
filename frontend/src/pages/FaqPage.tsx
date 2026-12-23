@@ -33,7 +33,7 @@ export const FaqPage: React.FC = () => {
 
   return (
     <div className="pt-8 sm:pt-10 laptop:pt-12 pb-20 min-h-screen bg-white text-[#171717] font-poppins">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14 space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F7F7F5] border border-[#E5E5E5] text-[#171717] text-xs font-semibold shadow-xs">
             <span className="w-2 h-2 rounded-full bg-[#A31C1B]" />

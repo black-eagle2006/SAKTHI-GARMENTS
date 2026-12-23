@@ -60,7 +60,7 @@ export const ContactSection: React.FC = () => {
 
   return (
     <section className="bg-[#F7F7F5] border-t border-b border-[#E5E5E5] py-10 font-poppins">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
             <h3 className="text-xl sm:text-2xl font-bold text-[#171717] mb-1">

@@ -56,7 +56,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   };
 
   return (
-    <div className="group font-poppins flex flex-col items-center w-full max-w-[165px] sm:max-w-[180px] mx-auto transition-all duration-200">
+    <div className="group font-poppins flex flex-col items-center w-full transition-all duration-200">
       {/* 1:1 Aspect Ratio Compact Square Product Image (150-170px Image 1 reference) */}
       <div className="relative w-full aspect-square rounded-sm overflow-hidden bg-white flex items-center justify-center cursor-pointer shadow-none">
         <Link

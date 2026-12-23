@@ -231,7 +231,7 @@ export const FabricSamplesPage: React.FC = () => {
       </div>
 
       {/* 2. FABRIC SWATCH CATALOG GRID */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16">
+      <div className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14 pt-12 pb-16">
         <div className="flex items-center justify-between pb-4 mb-8 border-b border-[#E5E5E5]">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-[#171717]">
@@ -341,7 +341,7 @@ export const FabricSamplesPage: React.FC = () => {
       </div>
 
       {/* 3. CUSTOM FABRIC SWATCH FORM (Connected to Backend API) */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14 pt-8">
         <div className="bg-[#F7F7F5] border border-[#E5E5E5] rounded-2xl p-6 sm:p-10 shadow-xs">
           <div className="text-center max-w-xl mx-auto mb-8">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-[#E5E5E5] rounded-full text-xs font-semibold text-[#171717] mb-2 shadow-xs">

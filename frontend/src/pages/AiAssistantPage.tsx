@@ -134,7 +134,7 @@ export const AiAssistantPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-6">
+      <div className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14 pt-10 space-y-6">
         {/* Gemini API Key Configuration Accordion */}
         <div className="p-4 bg-[#F7F7F5] border border-[#E5E5E5] rounded-xl text-xs space-y-3">
           <div className="flex items-center justify-between">

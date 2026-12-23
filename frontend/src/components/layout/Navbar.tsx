@@ -105,7 +105,7 @@ export const Navbar: React.FC = () => {
           isSticky ? 'shadow-md' : ''
         }`}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="w-full px-3 sm:px-6 laptop:px-10 xl:px-14">
           <div className="flex items-center justify-between h-16 sm:h-20 laptop:h-20">
             {/* Left: Contact hotline & WhatsApp chat (laptop landscape) */}
             <div className="hidden laptop:flex items-center gap-4 lg:gap-5 text-xs text-[#171717]">

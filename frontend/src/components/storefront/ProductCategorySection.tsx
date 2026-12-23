@@ -20,8 +20,8 @@ export const ProductCategorySection: React.FC<ProductCategorySectionProps> = ({ 
         </span>
       </div>
 
-      {/* 3-Column Desktop Grid / 2-Column Mobile Grid matching Image 1 */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3 gap-x-3 sm:gap-x-3.5 gap-y-5 sm:gap-y-6 max-w-3xl mx-auto">
+      {/* Landscape Multi-Column Grid on Laptop / 2-Column Portrait Grid on Phone */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 laptop:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-x-4 sm:gap-x-6 gap-y-6 sm:gap-y-8 w-full">
         {section.products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

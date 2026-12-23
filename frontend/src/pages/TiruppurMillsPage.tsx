@@ -263,7 +263,7 @@ export const TiruppurMillsPage: React.FC = () => {
       </div>
 
       {/* 2. SEARCH & FILTER TOOLBAR */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+      <div className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14 pt-10">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-[#E5E5E5]">
           <div className="relative w-full sm:w-80">
             <input
@@ -298,7 +298,7 @@ export const TiruppurMillsPage: React.FC = () => {
       </div>
 
       {/* 3. MILLS DIRECTORY GRID */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+      <div className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14 pt-8 pb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredMills.map((mill) => (
             <div

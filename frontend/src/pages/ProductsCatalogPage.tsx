@@ -128,7 +128,7 @@ export const ProductsCatalogPage: React.FC = () => {
       {/* Volume Discount Notice Bar */}
       <NoticeBar />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-16">
+      <main className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14 pt-6 pb-16">
         {/* Page Title Section matching Reference (.section_title_tow) */}
         <div className="text-center mb-6">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#F7F7F5] border border-[#E5E5E5] rounded-full text-[11px] font-medium text-[#171717] mb-3">

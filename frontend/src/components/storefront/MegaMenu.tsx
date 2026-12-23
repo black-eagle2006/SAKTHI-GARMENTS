@@ -51,7 +51,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onClose }) => {
       onMouseLeave={onClose}
       className="absolute top-full left-0 w-full bg-white text-[#171717] shadow-2xl border-t border-[#E5E5E5] border-b-2 border-b-[#A31C1B] z-50 animate-fadeIn"
     >
-      <div className="max-w-7xl mx-auto px-6 py-8">
+      <div className="w-full px-6 laptop:px-10 xl:px-14 py-8">
         <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#E5E5E5]">
           <div>
             <h3 className="font-poppins font-semibold text-base text-[#171717]">

@@ -268,7 +268,7 @@ export const DesignTemplatesPage: React.FC = () => {
       </div>
 
       {/* 2. CATEGORY FILTER TABS */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14 pt-8">
         <div className="flex items-center justify-center flex-wrap gap-2 pb-6 border-b border-[#E5E5E5]">
           {categories.map((cat) => (
             <button
@@ -287,7 +287,7 @@ export const DesignTemplatesPage: React.FC = () => {
       </div>
 
       {/* 3. TEMPLATES GRID */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16">
+      <div className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14 pt-10 pb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filtered.map((tpl) => (
             <div

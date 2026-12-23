@@ -20,7 +20,7 @@ export const AnnouncementBar: React.FC = () => {
 
   return (
     <div className="w-full bg-[#06110C] text-white py-1.5 px-4 text-center text-xs font-poppins relative z-50 overflow-hidden border-b border-white/10">
-      <div className="max-w-7xl mx-auto flex items-center justify-center gap-3">
+      <div className="w-full px-4 laptop:px-10 flex items-center justify-center gap-3">
         <p className="tracking-wide text-xs">
           <span className="font-bold text-[#A31C1B] bg-white px-2 py-0.5 rounded text-[11px] mr-2">OFFER</span>
           {announcement}

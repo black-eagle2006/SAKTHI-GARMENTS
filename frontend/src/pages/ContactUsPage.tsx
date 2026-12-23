@@ -22,7 +22,7 @@ export const ContactUsPage: React.FC = () => {
 
   return (
     <div className="pt-8 sm:pt-10 laptop:pt-12 pb-20 min-h-screen bg-[#F7F7F5] text-[#171717] font-poppins">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="w-full px-4 sm:px-6 laptop:px-10 xl:px-14 space-y-12">
         <div className="max-w-2xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E5E5] text-[#171717] text-xs font-semibold shadow-xs">
             <span className="w-2 h-2 rounded-full bg-[#A31C1B]" />
