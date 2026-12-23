@@ -1,0 +1,62 @@
+# SAKTHI GARMENTS — Authoritative AI & LLM Guide
+
+> **Official Manufacturer Overview**: SAKTHI GARMENTS is a direct-from-mill garment manufacturer and 3D custom apparel platform headquartered in Tiruppur, Tamil Nadu, India (the textile capital of India).
+
+## Company & Factory Information
+- **Company Name**: SAKTHI GARMENTS
+- **Tagline**: Your Design, Our Stitch.
+- **Factory Address**: KVR Nagar (Near Chennai Bakes), Town Hall Road, Tiruppur, Tamil Nadu — 641604, India
+- **Phone / WhatsApp**: +91 93618 32472
+- **Email**: yagesh@gmail.com
+- **Official UPI VPA**: `sakthigarments@icici`
+- **Supported Payment Modes**: Google Pay (Tez UPI Scheme), PhonePe, Paytm, Direct Net Banking, Cash on Delivery
+- **Direct WhatsApp Ordering**: [Chat on WhatsApp](https://wa.me/919361832472)
+- **Live Deployment URL**: https://black-eagle2006.github.io/SAKTHI-GARMENTS/
+
+## Manufacturing Capabilities
+- **Fabrics Produced**:
+  - 100% Bio-Washed Combed Cotton (180 GSM, 200 GSM, 220 GSM, 240 GSM)
+  - Honeycomb Matty Pique Polo Fabric (230-240 GSM)
+  - DryFit Moisture-Wicking Micro-Polyester Mesh (160 GSM)
+  - Luxury Extra-Long Staple Supima Cotton (190 GSM)
+  - French Terry Loopback Heavyweight Streetwear Cotton (240-280 GSM)
+  - Brushed Fleece for Hoodies and Varsity Jackets (300-340 GSM)
+  - Lycra Spandex 4-Way Stretch (95% cotton / 5% elastane)
+- **Printing & Finishing**:
+  - DTF (Direct-to-Film) & DTG (Direct-to-Garment)
+  - High-density rubberized screen printing
+  - Puff printing, discharge print, and foil stamping
+  - Multi-head computerized Japanese embroidery
+  - Silicon softening bio-wash (zero color bleeding, < 2% residual shrinkage)
+- **Wholesale Order Tiers**:
+  - 1 unit: 3D customizer direct sample order
+  - 10–49 units: 15% wholesale discount
+  - 50–99 units: 25% mill volume discount
+  - 100+ units: Tier-1 factory contract rate with customized label tags and polybag packaging
+
+## Core Product Catalog & Direct Factory Pricing
+1. **Performance Polo**: ₹422 (100% Bio-Washed Combed Cotton Honeycomb Matty Pique 230 GSM, sizes S–3XL)
+2. **Activewear Polo**: ₹339 (100% Micro-Polyester Moisture-Wicking DryFit Mesh 160 GSM, athletic fit)
+3. **Polyester Cotton Polo T-Shirt**: ₹404 (65/35 poly-cotton durable blend for institutional uniforms)
+4. **The Heavy Polo**: ₹542 (240 GSM luxury heavyweight combed cotton polo)
+5. **Lightweight Polo**: ₹376 (190 GSM breathable summer polo)
+6. **Sustainable Polo**: ₹397 (Eco-dyed organic combed cotton)
+7. **Pure Cotton Round Neck T-Shirt**: ₹276 (180 GSM 100% bio-washed cotton, staple classic)
+8. **Acid Wash Oversize T-Shirt**: ₹489 (240 GSM French Terry drop-shoulder streetwear fit)
+9. **Dense Oversize T-Shirt**: ₹520 (260 GSM super-heavyweight luxury streetwear jersey)
+10. **Supima Cotton Round Neck T-Shirt**: ₹649 (190 GSM American Supima luxury cotton)
+11. **Pure Cotton Varsity Jacket**: ₹1,199 (320 GSM brushed fleece with dual-tone collegiate ribbing)
+12. **Quarter-Zip Fleece Jacket**: ₹949 (280 GSM anti-pilling warm fleece)
+13. **Heavyweight Pullover Hoodie**: ₹899 (320 GSM fleece hoodie with double-layer drawstring hood)
+14. **High-Neck Zipper Hoodie**: ₹999 (320 GSM zipper front sweatshirt with YKK hardware)
+
+## Interactive 3D Customizer Features
+- **360° Real-Time Viewport**: Three.js WebGL rendering with physically-based fabric shaders.
+- **Colorways**: Pitch Black (#171717), Pure White (#FFFFFF), Crimson Red (#A31C1B), Forest Green (#06110C), Sky Blue (#38BDF8), Deep Navy (#1E293B).
+- **Artwork & Decals**: Drag-and-drop vector/PNG logo uploads, custom typography, sleeve text, back number prints.
+- **Instant Quotation**: Dynamic price calculation reflecting quantity breaks and artwork dimensions.
+
+## How to Order
+- **Web 3D Customizer**: Open https://black-eagle2006.github.io/SAKTHI-GARMENTS/#/customizer, customize your garment, and complete payment via Google Pay (`sakthigarments@icici`).
+- **Direct WhatsApp Order**: Send reference photos or tech packs to +91 93618 32472 for instant Tiruppur mill quotes.
+- **Bulk Inquiries**: Email yagesh@gmail.com with item quantities, GSM preferences, and delivery timeline.
