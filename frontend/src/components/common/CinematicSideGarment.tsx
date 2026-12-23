@@ -97,13 +97,13 @@ export const CinematicSideGarment: React.FC<CinematicSideGarmentProps> = ({
 
   return (
     <div
-      className={`absolute top-1/2 -translate-y-1/2 z-10 pointer-events-none transition-all duration-1000 ease-out ${
+      className={`absolute z-10 pointer-events-none transition-all duration-1000 ease-out ${
         isLeft
-          ? 'left-0 sm:left-4 md:left-8 lg:left-12'
-          : 'right-0 sm:right-4 md:right-8 lg:right-12'
+          ? 'top-14 left-4 sm:top-1/2 sm:-translate-y-1/2 sm:left-4 md:left-8 lg:left-12'
+          : 'bottom-16 right-4 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:right-4 md:right-8 lg:right-12'
       } ${
         isVisible
-          ? 'opacity-40 sm:opacity-90 translate-x-0 scale-100 filter blur-0'
+          ? 'opacity-70 sm:opacity-90 translate-x-0 scale-100 filter blur-0'
           : isLeft
           ? 'opacity-0 -translate-x-12 scale-90 filter blur-xs'
           : 'opacity-0 translate-x-12 scale-90 filter blur-xs'
@@ -117,7 +117,7 @@ export const CinematicSideGarment: React.FC<CinematicSideGarmentProps> = ({
       />
 
       {/* 3D Garment Canvas with Error Boundary */}
-      <div className="w-20 h-32 sm:w-40 sm:h-56 md:w-56 md:h-72 lg:w-72 lg:h-88 relative">
+      <div className="w-28 h-36 sm:w-40 sm:h-56 md:w-56 md:h-72 lg:w-72 lg:h-88 relative">
         <CanvasErrorBoundary fallback={cssFallback}>
           <Canvas
             camera={{ position: [0, 0, 3.8], fov: 42 }}

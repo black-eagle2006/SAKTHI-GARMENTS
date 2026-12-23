@@ -231,7 +231,7 @@ export const OrderTrackingPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-24 pb-20 min-h-screen bg-white font-poppins text-[#171717]">
+    <div className="pt-8 sm:pt-10 pb-20 min-h-screen bg-white font-poppins text-[#171717]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Header & Search Form */}
         <div className="border-b border-[#E5E5E5] pb-6 text-center sm:text-left">

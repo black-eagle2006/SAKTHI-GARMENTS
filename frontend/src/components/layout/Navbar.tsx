@@ -95,20 +95,20 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="w-full font-poppins relative z-40 bg-white shadow-sm transition-all duration-200">
+    <header className="w-full font-poppins sticky top-0 z-40 bg-white shadow-sm transition-all duration-200">
       {/* 1. TOP ANNOUNCEMENT BAR */}
       {!isSticky && <AnnouncementBar />}
 
       {/* 2. MAIN HEADER (Logo, Contact, Account, Cart) */}
       <div
-        className={`w-full bg-white border-b border-[#E5E5E5] ${
-          isSticky ? 'fixed top-0 left-0 right-0 z-50 shadow-md animate-fadeIn' : 'relative'
+        className={`w-full bg-white border-b border-[#E5E5E5] transition-shadow duration-200 ${
+          isSticky ? 'shadow-md' : ''
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20 sm:h-24">
-            {/* Left: Contact hotline & WhatsApp chat (desktop) */}
-            <div className="hidden lg:flex items-center gap-5 text-xs text-[#171717]">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 sm:h-20 laptop:h-20">
+            {/* Left: Contact hotline & WhatsApp chat (laptop landscape) */}
+            <div className="hidden laptop:flex items-center gap-4 lg:gap-5 text-xs text-[#171717]">
               <a
                 href={`tel:${SAKTHI_BRAND_CONFIG.phone}`}
                 className="flex items-center gap-1.5 hover:text-[#A31C1B] transition-colors"
@@ -136,26 +136,26 @@ export const Navbar: React.FC = () => {
               </a>
             </div>
 
-            {/* Mobile Hamburger Button */}
+            {/* Mobile Portrait Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-[#171717] hover:text-[#A31C1B] focus:outline-none"
+              className="laptop:hidden p-2 text-[#171717] hover:text-[#A31C1B] focus:outline-none"
               aria-label="Toggle mobile menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
 
             {/* Center: SAKTHI GARMENTS Brand Logo */}
-            <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="w-10 h-10 rounded-lg bg-[#06110C] border border-[#171717] flex items-center justify-center shadow-sm group-hover:border-[#A31C1B] transition-colors">
-                <span className="font-poppins font-black text-lg text-white tracking-wider">SG</span>
+            <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#06110C] border border-[#171717] flex items-center justify-center shadow-sm group-hover:border-[#A31C1B] transition-colors">
+                <span className="font-poppins font-black text-base sm:text-lg text-white tracking-wider">SG</span>
               </div>
               <div className="text-left">
-                <div className="font-poppins font-black text-lg sm:text-xl text-[#171717] tracking-tight flex items-center gap-1 leading-none">
+                <div className="font-poppins font-black text-base sm:text-xl text-[#171717] tracking-tight flex items-center gap-1 leading-none">
                   <span>SAKTHI</span>
                   <span className="text-[#A31C1B]">GARMENTS</span>
                 </div>
-                <p className="text-[10px] text-[#666666] tracking-wider uppercase font-medium mt-0.5">
+                <p className="text-[9px] sm:text-[10px] text-[#666666] tracking-wider uppercase font-medium mt-0.5">
                   {SAKTHI_BRAND_CONFIG.tagline}
                 </p>
               </div>
@@ -216,8 +216,8 @@ export const Navbar: React.FC = () => {
             </div>
           </div>
 
-          {/* 3. PRIMARY NAVIGATION BAR (Desktop) */}
-          <nav className="hidden lg:flex items-center justify-center gap-8 py-2.5 border-t border-[#E5E5E5] text-xs font-semibold uppercase tracking-wider text-[#171717]">
+          {/* 3. PRIMARY NAVIGATION BAR (Laptop Landscape) */}
+          <nav className="hidden laptop:flex items-center justify-center gap-4 lg:gap-8 py-2.5 border-t border-[#E5E5E5] text-[11px] lg:text-xs font-semibold uppercase tracking-wider text-[#171717]">
             {/* Products Mega Menu Trigger */}
             <div
               className="relative"
@@ -288,9 +288,9 @@ export const Navbar: React.FC = () => {
         <MegaMenu isOpen={megaMenuOpen} onClose={() => setMegaMenuOpen(false)} />
       </div>
 
-      {/* 5. MOBILE NAVIGATION DRAWER */}
+      {/* 5. MOBILE PORTRAIT NAVIGATION DRAWER */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 bg-[#000000]/60 backdrop-blur-sm animate-fadeIn">
+        <div className="laptop:hidden fixed inset-0 z-50 bg-[#000000]/60 backdrop-blur-sm animate-fadeIn">
           <div className="w-4/5 max-w-sm h-full bg-white text-[#212529] p-6 shadow-2xl flex flex-col justify-between overflow-y-auto">
             <div className="space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-[#E5E5E5]">

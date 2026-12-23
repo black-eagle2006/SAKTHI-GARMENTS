@@ -531,7 +531,8 @@ export const CustomizerPage: React.FC = () => {
 
   return (
     // MANDATORY PURE WHITE BACKGROUND WORKSPACE
-    <div className="pt-20 min-h-screen bg-white flex flex-col text-[#171717] font-poppins">
+    // Laptop: Landscape 3-panel side-by-side workspace | Phone: Portrait top 3D stage + vertical controls
+    <div className="min-h-screen bg-white flex flex-col text-[#171717] font-poppins">
       {/* 1. TOP WORKSPACE TOOLBAR (Pure White, #E5E5E5 Border) */}
       <div className="min-h-14 py-2 bg-white border-b border-[#E5E5E5] px-2 sm:px-6 flex items-center justify-between z-30 shadow-xs flex-wrap sm:flex-nowrap gap-2">
         {/* Left Toolbar: Undo, Redo, Reset, Side View Switcher */}
@@ -589,8 +590,8 @@ export const CustomizerPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Center: Camera Preset Angles */}
-        <div className="hidden md:flex items-center gap-1 text-xs">
+        {/* Center: Camera Preset Angles (Laptop Landscape Toolbar) */}
+        <div className="hidden laptop:flex items-center gap-1 text-xs">
           <span className="text-[#666666] text-[11px] mr-1.5 flex items-center gap-1 font-medium">
             <Camera className="w-3.5 h-3.5 text-[#A31C1B]" /> Angles:
           </span>
@@ -681,9 +682,9 @@ export const CustomizerPage: React.FC = () => {
         </div>
       )}
 
-      {/* 2. MAIN 3-PANEL WORKSPACE (ALL THREE PANELS PURE WHITE #FFFFFF) */}
-      {/* MOBILE / TABLET VIEW SWITCHER (Visible on screens < lg) */}
-      <div className="lg:hidden flex items-center justify-around bg-[#F7F7F5] border-b border-[#E5E5E5] px-2 py-1.5 sticky top-14 z-30">
+      {/* 2. MAIN 3-PANEL WORKSPACE: Landscape on Laptop, Portrait Stacked on Phone */}
+      {/* MOBILE PORTRAIT VIEW SWITCHER (Visible on Phone Portrait / < laptop) */}
+      <div className="laptop:hidden flex items-center justify-around bg-[#F7F7F5] border-b border-[#E5E5E5] px-2 py-1.5 sticky top-16 z-30">
         <button
           type="button"
           onClick={() => setMobileTab('preview')}
@@ -722,11 +723,11 @@ export const CustomizerPage: React.FC = () => {
         </button>
       </div>
 
-      <div className="flex-1 flex flex-col lg:flex-row relative bg-white min-h-[640px] lg:min-h-[720px]">
-        {/* PANEL 1: LEFT TOOLS PANEL (Pure White #FFFFFF, #E5E5E5 border) */}
+      <div className="flex-1 flex flex-col laptop:flex-row relative bg-white laptop:h-[calc(100vh-148px)] laptop:min-h-[580px]">
+        {/* PANEL 1: LEFT TOOLS PANEL (Landscape Left on Laptop, Stacked Below 3D View on Phone Portrait) */}
         <div
-          className={`w-full lg:w-96 bg-white border-r border-[#E5E5E5] flex-col z-20 shadow-xs min-h-[420px] lg:min-h-[720px] overflow-y-auto ${
-            mobileTab === 'tools' ? 'flex' : 'hidden lg:flex'
+          className={`order-2 laptop:order-1 w-full laptop:w-72 lg:w-80 xl:w-96 bg-white border-t laptop:border-t-0 laptop:border-r border-[#E5E5E5] flex-col z-20 shadow-xs laptop:h-full laptop:overflow-y-auto ${
+            mobileTab === 'tools' ? 'flex' : 'hidden laptop:flex'
           }`}
         >
           {/* Tool Selector Tabs */}
@@ -2100,10 +2101,12 @@ export const CustomizerPage: React.FC = () => {
           </div>
         </div>
 
-        {/* PANEL 2: CENTER 3D STAGE (PURE WHITE #FFFFFF BACKGROUND) */}
+        {/* PANEL 2: CENTER 3D STAGE (Landscape Center on Laptop, Always-Visible Portrait Top Stage on Phone) */}
         <div
-          className={`flex-1 relative items-center justify-center bg-white min-h-[420px] sm:min-h-[520px] lg:min-h-[720px] w-full ${
-            mobileTab === 'preview' ? 'flex' : 'hidden lg:flex'
+          className={`order-1 laptop:order-2 flex-1 relative flex items-center justify-center bg-white w-full transition-all duration-200 ${
+            mobileTab === 'preview'
+              ? 'h-[62dvh] min-h-[360px] laptop:h-full laptop:min-h-[560px]'
+              : 'h-[36dvh] min-h-[240px] max-h-[320px] border-b border-[#E5E5E5] laptop:max-h-none laptop:border-b-0 laptop:h-full laptop:min-h-[560px]'
           }`}
         >
           <Customizer3DCanvas
@@ -2129,10 +2132,10 @@ export const CustomizerPage: React.FC = () => {
           </div>
         </div>
 
-        {/* PANEL 3: RIGHT CONFIGURATION PANEL (PURE WHITE #FFFFFF, #E5E5E5 BORDER) */}
+        {/* PANEL 3: RIGHT CONFIGURATION PANEL (Landscape Right on Laptop, Stacked Below 3D View on Phone Portrait) */}
         <div
-          className={`w-full lg:w-80 bg-white border-l border-[#E5E5E5] p-5 flex flex-col justify-between z-20 shadow-xs min-h-[420px] lg:min-h-[720px] overflow-y-auto ${
-            mobileTab === 'garment' ? 'flex' : 'hidden lg:flex'
+          className={`order-3 laptop:order-3 w-full laptop:w-64 lg:w-72 xl:w-80 bg-white border-t laptop:border-t-0 laptop:border-l border-[#E5E5E5] p-5 flex-col justify-between z-20 shadow-xs laptop:h-full laptop:overflow-y-auto ${
+            mobileTab === 'garment' ? 'flex' : 'hidden laptop:flex'
           }`}
         >
           <div className="space-y-5">

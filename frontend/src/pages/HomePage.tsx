@@ -61,38 +61,38 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="w-full min-h-screen bg-white font-poppins text-[#171717]">
-      {/* 1. HERO SECTION */}
-      <section className="relative pt-28 pb-16 lg:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      {/* 1. HERO SECTION — Landscape side-by-side on Laptop, Portrait vertical stack on Phone */}
+      <section className="relative pt-6 sm:pt-10 laptop:pt-12 pb-12 laptop:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+        <div className="grid grid-cols-1 laptop:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Hero Column */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F7F7F5] border border-[#E5E5E5] text-[#171717] text-xs font-semibold shadow-xs">
-              <span className="w-2 h-2 rounded-full bg-[#A31C1B] animate-pulse" />
+          <div className="laptop:col-span-7 space-y-5 sm:space-y-6 text-center laptop:text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F7F7F5] border border-[#E5E5E5] text-[#171717] text-[11px] sm:text-xs font-semibold shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-[#A31C1B] animate-pulse shrink-0" />
               <span>DIRECT FROM TIRUPPUR • TEXTILE CAPITAL OF INDIA</span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#171717] tracking-tight leading-[1.08] uppercase">
+            <h1 className="text-3xl sm:text-5xl laptop:text-6xl xl:text-7xl font-black text-[#171717] tracking-tight leading-[1.08] uppercase">
               YOUR DESIGN, <br />
               <span className="text-[#A31C1B]">OUR STITCH.</span>
             </h1>
 
-            <p className="text-sm sm:text-base text-[#666666] max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#666666] max-w-xl mx-auto laptop:mx-0 leading-relaxed">
               Custom T-shirt design, tailoring, printing, and direct manufacturing platform.
               Craft your bespoke streetwear, corporate uniform, or sports apparel in our live 3D customizer.
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row items-center justify-center laptop:justify-start gap-3 sm:gap-4 pt-2">
               <Link
                 to="/customizer"
-                className="w-full sm:w-auto py-3.5 px-8 rounded-lg bg-[#06110C] hover:bg-[#A31C1B] text-white font-bold text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2 active:scale-95"
+                className="w-full sm:w-auto py-3.5 px-7 sm:px-8 rounded-lg bg-[#06110C] hover:bg-[#A31C1B] text-white font-bold text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2 active:scale-95"
               >
                 <Sparkles className="w-4 h-4 text-[#FACC15]" />
                 <span>START 3D CUSTOMIZER</span>
               </Link>
               <Link
                 to="/products"
-                className="w-full sm:w-auto py-3.5 px-8 rounded-lg bg-[#F7F7F5] hover:bg-[#E5E5E5] border border-[#E5E5E5] text-[#171717] font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto py-3.5 px-7 sm:px-8 rounded-lg bg-[#F7F7F5] hover:bg-[#E5E5E5] border border-[#E5E5E5] text-[#171717] font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2"
               >
                 <span>EXPLORE 65 PRODUCTS</span>
                 <ArrowRight className="w-4 h-4 text-[#A31C1B]" />
@@ -100,24 +100,24 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Quick Metrics */}
-            <div className="pt-6 border-t border-[#E5E5E5] grid grid-cols-3 gap-4 text-center lg:text-left">
+            <div className="pt-5 sm:pt-6 border-t border-[#E5E5E5] grid grid-cols-3 gap-2 sm:gap-4 text-center laptop:text-left">
               <div>
-                <span className="text-2xl font-black text-[#171717]">65+</span>
-                <p className="text-[11px] text-[#666666] uppercase font-semibold">Garment Styles</p>
+                <span className="text-xl sm:text-2xl font-black text-[#171717]">65+</span>
+                <p className="text-[10px] sm:text-[11px] text-[#666666] uppercase font-semibold">Garment Styles</p>
               </div>
               <div>
-                <span className="text-2xl font-black text-[#A31C1B]">₹69</span>
-                <p className="text-[11px] text-[#666666] uppercase font-semibold">Fabric Samples</p>
+                <span className="text-xl sm:text-2xl font-black text-[#A31C1B]">₹69</span>
+                <p className="text-[10px] sm:text-[11px] text-[#666666] uppercase font-semibold">Fabric Samples</p>
               </div>
               <div>
-                <span className="text-2xl font-black text-[#06110C]">5,000+</span>
-                <p className="text-[11px] text-[#666666] uppercase font-semibold">Daily Mill Capacity</p>
+                <span className="text-xl sm:text-2xl font-black text-[#06110C]">5,000+</span>
+                <p className="text-[10px] sm:text-[11px] text-[#666666] uppercase font-semibold">Daily Mill Capacity</p>
               </div>
             </div>
           </div>
 
           {/* Right Hero Column: Interactive Garment Preview Card */}
-          <div className="lg:col-span-5">
+          <div className="laptop:col-span-5 max-w-md w-full mx-auto laptop:max-w-none">
             <div className="bg-[#F7F7F5] border border-[#E5E5E5] rounded-3xl p-6 sm:p-8 shadow-md relative">
               <div className="flex items-center justify-between pb-4 border-b border-[#E5E5E5] mb-4">
                 <div>
@@ -196,7 +196,7 @@ export const HomePage: React.FC = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 laptop:grid-cols-4 gap-5 lg:gap-6">
             {valuePillars.map((pillar, idx) => (
               <div
                 key={idx}
@@ -233,7 +233,7 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 laptop:grid-cols-4 gap-4 sm:gap-6">
           {featuredProducts.map((p) => (
             <div
               key={p.id}
@@ -285,8 +285,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 4. TIRUPPUR MANUFACTURING DESK CALLOUT */}
-      <section className="bg-[#06110C] text-white py-14 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+      <section className="bg-[#06110C] text-white py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto flex flex-col laptop:flex-row items-center justify-between gap-6 sm:gap-8 text-center laptop:text-left">
           <div className="space-y-2">
             <span className="text-xs font-bold text-[#A31C1B] uppercase tracking-wider">
               Need Bulk Factory Production?

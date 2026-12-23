@@ -201,7 +201,7 @@ export const FabricSamplesPage: React.FC = () => {
   };
 
   return (
-    <div className="w-full min-h-screen bg-white font-poppins text-[#171717] pt-24 pb-20">
+    <div className="w-full min-h-screen bg-white font-poppins text-[#171717] pt-6 sm:pt-8 pb-20">
       {/* 1. HERO BANNER */}
       <div className="bg-[#F7F7F5] border-b border-[#E5E5E5] py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto text-center">

@@ -16,12 +16,12 @@ export const ContactUsPage: React.FC = () => {
     e.preventDefault();
     try {
       await apiClient.post('/support/tickets', form);
-    } catch {}
+    } catch { }
     setSubmitted(true);
   };
 
   return (
-    <div className="pt-28 pb-20 min-h-screen bg-[#F7F7F5] text-[#171717] font-poppins">
+    <div className="pt-8 sm:pt-10 laptop:pt-12 pb-20 min-h-screen bg-[#F7F7F5] text-[#171717] font-poppins">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="max-w-2xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E5E5] text-[#171717] text-xs font-semibold shadow-xs">
@@ -35,9 +35,9 @@ export const ContactUsPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 laptop:grid-cols-12 gap-8 items-start">
           {/* Info Card */}
-          <div className="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border border-[#E5E5E5] space-y-6 shadow-sm">
+          <div className="laptop:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border border-[#E5E5E5] space-y-6 shadow-sm">
             <h3 className="font-bold text-lg text-[#171717]">Headquarters</h3>
             <div className="space-y-4 text-xs">
               <div className="flex items-start gap-3">
@@ -95,7 +95,7 @@ export const ContactUsPage: React.FC = () => {
           </div>
 
           {/* Contact Form */}
-          <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-[#E5E5E5] shadow-sm">
+          <div className="laptop:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-[#E5E5E5] shadow-sm">
             {submitted ? (
               <div className="p-8 text-center space-y-3">
                 <CheckCircle2 className="w-12 h-12 text-[#16A34A] mx-auto" />

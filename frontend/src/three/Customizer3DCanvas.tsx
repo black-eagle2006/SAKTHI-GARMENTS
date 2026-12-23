@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls, ContactShadows } from '@react-three/drei';
 import { Lock, Unlock } from 'lucide-react';
 import { ProceduralTShirt, DecalLayer, GarmentType } from './ProceduralTShirt';
@@ -20,25 +20,29 @@ const CameraController: React.FC<{
   cameraView: 'front' | 'back' | 'leftSleeve' | 'rightSleeve' | 'free';
   controlsRef: React.RefObject<any>;
 }> = ({ cameraView, controlsRef }) => {
+  const { size } = useThree();
+  const isPortraitViewport = size.height > size.width;
+  const distScale = isPortraitViewport ? 1.18 : 1.0;
+
   useEffect(() => {
     if (!controlsRef.current) return;
     const controls = controlsRef.current;
 
     switch (cameraView) {
       case 'front':
-        controls.object.position.set(0, 0, 4.0);
+        controls.object.position.set(0, 0, 4.0 * distScale);
         controls.target.set(0, 0, 0);
         break;
       case 'back':
-        controls.object.position.set(0, 0, -4.0);
+        controls.object.position.set(0, 0, -4.0 * distScale);
         controls.target.set(0, 0, 0);
         break;
       case 'leftSleeve':
-        controls.object.position.set(-3.2, 0.4, 1.2);
+        controls.object.position.set(-3.2 * distScale, 0.4, 1.2 * distScale);
         controls.target.set(-0.6, 0.25, 0);
         break;
       case 'rightSleeve':
-        controls.object.position.set(3.2, 0.4, 1.2);
+        controls.object.position.set(3.2 * distScale, 0.4, 1.2 * distScale);
         controls.target.set(0.6, 0.25, 0);
         break;
       case 'free':
@@ -46,7 +50,7 @@ const CameraController: React.FC<{
         break;
     }
     controls.update();
-  }, [cameraView, controlsRef]);
+  }, [cameraView, controlsRef, distScale]);
 
   return null;
 };
@@ -63,7 +67,7 @@ export const Customizer3DCanvas: React.FC<Customizer3DCanvasProps> = ({
   const controlsRef = useRef<any>(null);
 
   return (
-    <div className="w-full h-full min-h-[380px] sm:min-h-[500px] lg:min-h-[720px] relative cursor-grab active:cursor-grabbing bg-white select-none touch-none">
+    <div className="w-full h-full min-h-[240px] sm:min-h-[320px] laptop:min-h-[560px] relative cursor-grab active:cursor-grabbing bg-white select-none touch-none">
       {/* 3D Model Lock/Freeze Floating Pill */}
       {onToggleRotationLock && (
         <div className="absolute top-3 right-3 z-20">
@@ -97,7 +101,7 @@ export const Customizer3DCanvas: React.FC<Customizer3DCanvasProps> = ({
         camera={{ position: [0, 0, 4.0], fov: 45 }}
         gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}
         className="w-full h-full bg-white"
-        style={{ width: '100%', height: '100%', minHeight: '380px' }}
+        style={{ width: '100%', height: '100%' }}
       >
         <StudioLighting intensityMultiplier={1.3} />
 

@@ -7,6 +7,11 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      screens: {
+        portrait: { raw: '(orientation: portrait)' },
+        landscape: { raw: '(orientation: landscape)' },
+        laptop: { raw: '(min-width: 768px) and (orientation: landscape), (min-width: 1024px)' },
+      },
       colors: {
         sakthi: {
           charcoal: '#171717',

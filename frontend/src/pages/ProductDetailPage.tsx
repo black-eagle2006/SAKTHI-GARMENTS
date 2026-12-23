@@ -145,8 +145,8 @@ export const ProductDetailPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Product Layout Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
+        {/* Product Layout Grid: Landscape split on Laptop, Portrait stack on Phone */}
+        <div className="grid grid-cols-1 laptop:grid-cols-2 gap-8 lg:gap-14">
           {/* Left: Image Showcase & View Switcher */}
           <div className="space-y-4">
             <div className="relative aspect-square w-full rounded-xl bg-[#F7F7F5] border border-[#E5E5E5] overflow-hidden flex items-center justify-center p-6 shadow-sm">

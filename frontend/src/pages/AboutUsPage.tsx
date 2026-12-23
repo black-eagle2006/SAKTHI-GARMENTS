@@ -4,7 +4,7 @@ import { SAKTHI_BRAND_CONFIG } from '../data/productsData';
 
 export const AboutUsPage: React.FC = () => {
   return (
-    <div className="pt-28 pb-20 min-h-screen bg-white text-[#171717] font-poppins">
+    <div className="pt-8 sm:pt-10 laptop:pt-12 pb-20 min-h-screen bg-white text-[#171717] font-poppins">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="space-y-4 max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F7F7F5] border border-[#E5E5E5] text-[#171717] text-xs font-semibold shadow-xs">

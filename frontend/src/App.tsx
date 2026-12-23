@@ -81,7 +81,7 @@ export const App: React.FC = () => {
               <CinematicIntro onComplete={() => setShowIntro(false)} forcePlay={true} />
             )}
 
-            <div className="flex flex-col min-h-screen bg-white text-[#171717] selection:bg-[#A31C1B] selection:text-white font-poppins animate-fadeIn">
+            <div className="orientation-shell flex flex-col min-h-screen bg-white text-[#171717] selection:bg-[#A31C1B] selection:text-white font-poppins animate-fadeIn">
               <ScrollToTop />
               <Navbar />
 

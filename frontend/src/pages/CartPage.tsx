@@ -9,7 +9,7 @@ export const CartPage: React.FC = () => {
 
   if (items.length === 0) {
     return (
-      <div className="pt-32 pb-20 min-h-screen bg-white font-poppins text-[#171717] flex items-center justify-center px-4">
+      <div className="pt-10 pb-20 min-h-screen bg-white font-poppins text-[#171717] flex items-center justify-center px-4">
         <div className="p-10 sm:p-14 rounded-2xl border border-[#E5E5E5] bg-[#F7F7F5] text-center max-w-md w-full space-y-6 shadow-xs">
           <div className="w-16 h-16 rounded-2xl bg-white border border-[#E5E5E5] text-[#06110C] flex items-center justify-center mx-auto shadow-xs">
             <ShoppingBag className="w-8 h-8" />
@@ -38,7 +38,7 @@ export const CartPage: React.FC = () => {
   }
 
   return (
-    <div className="pt-28 pb-20 min-h-screen bg-white font-poppins text-[#171717]">
+    <div className="pt-8 sm:pt-10 laptop:pt-12 pb-20 min-h-screen bg-white font-poppins text-[#171717]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#E5E5E5]">
           <div>
@@ -55,9 +55,9 @@ export const CartPage: React.FC = () => {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 laptop:grid-cols-12 gap-8 items-start">
           {/* Cart Items List */}
-          <div className="lg:col-span-8 space-y-4">
+          <div className="laptop:col-span-8 space-y-4">
             {items.map((item) => (
               <div
                 key={item.id}
@@ -134,7 +134,7 @@ export const CartPage: React.FC = () => {
           </div>
 
           {/* Cart Summary Card */}
-          <div className="lg:col-span-4 bg-[#F7F7F5] border border-[#E5E5E5] rounded-2xl p-6 shadow-xs space-y-5">
+          <div className="laptop:col-span-4 bg-[#F7F7F5] border border-[#E5E5E5] rounded-2xl p-6 shadow-xs space-y-5">
             <h3 className="font-bold text-sm uppercase tracking-wider text-[#171717] border-b border-[#E5E5E5] pb-3">
               Order Calculation
             </h3>

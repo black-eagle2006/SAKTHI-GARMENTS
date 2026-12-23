@@ -76,7 +76,7 @@ export const CheckoutPage: React.FC = () => {
   }
 
   return (
-    <div className="pt-28 pb-20 min-h-screen bg-white font-poppins text-[#171717]">
+    <div className="pt-8 sm:pt-10 laptop:pt-12 pb-20 min-h-screen bg-white font-poppins text-[#171717]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="border-b border-[#E5E5E5] pb-4 mb-8">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#F7F7F5] border border-[#E5E5E5] rounded-full text-xs font-semibold text-[#171717] mb-2 shadow-xs">
@@ -91,9 +91,9 @@ export const CheckoutPage: React.FC = () => {
           </p>
         </div>
 
-        <form onSubmit={handleProceedToPayment} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <form onSubmit={handleProceedToPayment} className="grid grid-cols-1 laptop:grid-cols-12 gap-8 items-start">
           {/* Shipping Address Inputs */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="laptop:col-span-7 space-y-6">
             <div className="p-6 sm:p-8 rounded-2xl border border-[#E5E5E5] bg-[#F7F7F5] space-y-4">
               <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
                 <h3 className="font-bold text-sm uppercase text-[#171717] flex items-center gap-2">
@@ -232,7 +232,7 @@ export const CheckoutPage: React.FC = () => {
           </div>
 
           {/* Sidebar Summary */}
-          <div className="lg:col-span-5 bg-[#F7F7F5] border border-[#E5E5E5] rounded-2xl p-6 shadow-xs space-y-4">
+          <div className="laptop:col-span-5 bg-[#F7F7F5] border border-[#E5E5E5] rounded-2xl p-6 shadow-xs space-y-4">
             <h3 className="font-bold text-sm uppercase text-[#171717] border-b border-[#E5E5E5] pb-3">
               Order Items ({items.length})
             </h3>

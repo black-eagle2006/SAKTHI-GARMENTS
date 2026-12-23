@@ -90,7 +90,7 @@ export const OrderSuccessPage: React.FC = () => {
   const recipientPhone = orderDetails?.shippingPhone || orderDetails?.shippingAddress?.phone || SAKTHI_BRAND_CONFIG.phone;
 
   return (
-    <div className="pt-28 pb-20 min-h-screen bg-[#F7F7F5] text-[#171717] font-poppins px-4">
+    <div className="pt-8 sm:pt-10 pb-20 min-h-screen bg-[#F7F7F5] text-[#171717] font-poppins px-4">
       <div className="max-w-2xl mx-auto space-y-6">
         {/* Main Confirmation Hero Card */}
         <div className="bg-white p-6 sm:p-10 rounded-3xl border border-[#E5E5E5] text-center space-y-6 shadow-md relative overflow-hidden">

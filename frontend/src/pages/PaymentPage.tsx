@@ -181,7 +181,7 @@ export const PaymentPage: React.FC = () => {
   };
 
   return (
-    <div className="w-full min-h-screen bg-white font-poppins text-[#171717] pt-24 pb-20">
+    <div className="w-full min-h-screen bg-white font-poppins text-[#171717] pt-8 sm:pt-10 pb-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Title */}
         <div className="border-b border-[#E5E5E5] pb-4 mb-8">
@@ -206,9 +206,9 @@ export const PaymentPage: React.FC = () => {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="grid grid-cols-1 laptop:grid-cols-12 gap-8">
             {/* Payment Method Selector */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="laptop:col-span-7 space-y-6">
               {/* Payment Type Tabs */}
               <div className="grid grid-cols-4 gap-2 p-1.5 bg-[#F7F7F5] border border-[#E5E5E5] rounded-xl text-xs font-semibold">
                 <button
@@ -505,7 +505,7 @@ export const PaymentPage: React.FC = () => {
             </div>
 
             {/* Order Summary Sidebar */}
-            <div className="lg:col-span-5 space-y-4">
+            <div className="laptop:col-span-5 space-y-4">
               <div className="bg-[#F7F7F5] border border-[#E5E5E5] rounded-xl p-5 space-y-4">
                 <h3 className="text-sm font-bold text-[#171717] uppercase tracking-wider border-b border-[#E5E5E5] pb-2">
                   Order Summary ({items.length} {items.length === 1 ? 'item' : 'items'})

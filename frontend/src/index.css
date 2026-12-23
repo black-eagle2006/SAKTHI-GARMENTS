@@ -17,10 +17,19 @@
     --color-text-light: #FFFFFF;
   }
 
+  html {
+    max-width: 100%;
+    overflow-x: hidden;
+    cursor: auto;
+  }
+
   body {
     background-color: #FFFFFF;
     color: #171717;
     font-family: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+    max-width: 100%;
+    overflow-x: hidden;
+    cursor: auto;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -80,9 +89,20 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Standard OS Cursor Behavior */
-html, body {
-  cursor: auto;
+/* Viewport Orientation Rules:
+ * - Phone / Mobile: Portrait layout (vertical stacking, touch-friendly full width)
+ * - Laptop / Desktop: Landscape layout (widescreen multi-column split workspace)
+ */
+@media (orientation: portrait) and (max-width: 1023px) {
+  .orientation-shell {
+    min-height: 100dvh;
+  }
+}
+
+@media (min-width: 768px) and (orientation: landscape), (min-width: 1024px) {
+  .orientation-shell {
+    min-height: 100vh;
+  }
 }
 
 button, a, [role="button"], input[type="submit"], input[type="button"] {
